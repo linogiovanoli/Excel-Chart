@@ -1,0 +1,28 @@
+,Chart_1,Chart_2,Chart_3,Chart_4,Chart_5,Chart_6,Chart_7,Chart_8,Chart_9,Chart_10,Chart_11,Chart_12,Chart_13,Chart_14,Chart_15
+0,#META,selected_sheet=0X1,main_title_cell=G2,main_title_value=Mitas,title_line=14,data_start=15,data_end=All,extra_info_1=MaterialText,extra_info_2=PowerAmplitude,extra_info_3=Serialnummer,extra_info_4=None,,,,
+Title,Acceleration,Focus and Magnification,VRM Pressure,VRM Pressure Mag 2.2-2.3,VRM Pressure Mag 3.0-5.0,NoneCrashsensor,Thickness,Cutting brakes and Protection glas & change ProtGlas,Protection glas,Automatic protection glas,Humidity and Pressure,Fokus and Mag 10mmDD11,Fokus and Mag 6mmDD11,None,None
+X,Date+Time,Date+Time,Date+Time,Date+Time,Date+Time,Date+Time,Date+Time,Date+Time,Date+Time,Date+Time,Date+Time,Date+Time,Date+Time,None,None
+Y1_1,AccelXYZ0,CutParFL,VRM_SetValue_1,VRM_SetValue_1,VRM_SetValue_1,CrashsensorV0,Thickness,PD_ProtGlas,PD_ProtGlas,PD_ProtGlasTopPercent,PressureController,CutParFL,CutParFL,None,None
+Y1_2,AccelXYZ1,None,VRM_ProcessValue_1,None,None,CrashsensorV1,None,None,PD_ProtGlasTop,PD_ProtGlasTop,PressureOpticsModule,None,None,None,None
+Y1_3,AccelXYZ2,None,VRM_SetValue_2,VRM_SetValue_2,VRM_SetValue_2,None,None,None,PD_Mirror,None,None,None,None,None,None
+Y1_4,None,None,VRM_ProcessValue_2,None,None,None,None,None,None,None,None,None,None,None,None
+Y2_1,None,CutParMagnSet,HourCutting,HourCutting,HourCutting,HourCutting,HourCutting,Cutting pause between cuts,HourCutting,HourCutting,HumidityOpticsModule,None,CutParMagnSet,CutParMagnSet,None
+Y2_2,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+Y1_min,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+Y1_max,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+Y2_min,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+Y2_max,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+filter_1,None,PowerAmplitude,PowerAmplitude,PowerAmplitude,PowerAmplitude,PowerAmplitude,PowerAmplitudeAvgMeas,None,PowerAmplitude,LogType,HourCutting,PowerAmplitude,PowerAmplitude,None,None
+filter_1_min,None,1,1,1,1,1,1,None,1,11,None,1,1,None,None
+filter_1_max,None,None,None,None,None,None,None,None,None,11,None,None,None,None,None
+filter_2,None,None,None,CutParMagnSet,CutParMagnSet,None,None,None,None,None,None,None,None,None,None
+filter_2_min,None,None,None,2.2,3,None,None,None,None,None,None,None,None,None,None
+filter_2_max,None,None,None,2.3,5,None,None,None,None,None,None,None,None,None,None
+filter_3,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+filter_3_min,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+filter_3_max,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+filter_4,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+filter_4_min,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+filter_4_max,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
+filter_text_1,None,None,None,None,None,None,None,None,None,None,None,MaterialText,MaterialText,None,None
+filter_text_2,None,None,None,None,None,None,None,None,None,None,None,None,None,None,None
