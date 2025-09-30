@@ -1098,7 +1098,7 @@ if st.button("Create chart"):
                     fig.update_layout(
                         title=plot_title,
                         legend=dict(orientation="h", yanchor="top", y=-0.2, xanchor="left", x=0),
-                        margin=dict(l=40, r=20, t=60, b=40),
+                        margin=dict(l=40, r=20, t=60, b=150),
                         height=520,
                     )
 
