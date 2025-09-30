@@ -1078,8 +1078,20 @@ if st.button("Create chart"):
                     y1_max = safe_int(chart_conf.get("Y1_max"))
                     y2_min = safe_int(chart_conf.get("Y2_min"))
                     y2_max = safe_int(chart_conf.get("Y2_max"))
-                    fig.update_yaxes(title_text=y1_title, range=[y1_min, y1_max] if y1_min is not None or y1_max is not None else None, secondary_y=False)
-                    fig.update_yaxes(title_text=y2_title, range=[y2_min, y2_max] if y2_min is not None or y2_max is not None else None, secondary_y=True)
+                    fig.update_yaxes(
+                        title_text=y1_title,
+                        range=[y1_min, y1_max] if y1_min is not None or y1_max is not None else None,
+                        gridcolor="#C5C3C3",  # dunkleres Grau für horizontale Linien
+                        zerolinecolor="#C5C3C3",  # dunkleres Grau für Null-Linie
+                        secondary_y=False
+                    )
+                    fig.update_yaxes(
+                        title_text=y2_title,
+                        range=[y2_min, y2_max] if y2_min is not None or y2_max is not None else None,
+                        gridcolor="#C5C3C3",
+                        zerolinecolor="#C5C3C3",
+                        secondary_y=True
+                    )
 
                     # Title pieces
                     chart_title = chart_conf.get("Title")
@@ -1100,6 +1112,7 @@ if st.button("Create chart"):
                         legend=dict(orientation="h", yanchor="top", y=-0.2, xanchor="left", x=0),
                         margin=dict(l=40, r=20, t=60, b=150),
                         height=520,
+                        plot_bgcolor="#eaf6ff",   # sehr helles Blau für Plotfläche
                     )
 
                     st.plotly_chart(fig, use_container_width=True)
