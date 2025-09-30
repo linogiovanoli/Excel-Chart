@@ -4,9 +4,8 @@ import os
 LOG_FILE = r"c:\Users\chlgi\Downloads\ByVisionCutting_20250426223107_Auto\log\Ssc.log"
 
 # Datenbanknamen
-DB_0x0 = "ssc_0x0.sqlite"
-DB_0x1 = "ssc_0x1.sqlite"
-DB_0x2_second = "ssc_0x2_second.sqlite"
+DB = "db.sqlite"
+
 
 def parse_log_file(log_file):
     with open(log_file, "r", encoding="utf-8") as f:
@@ -28,18 +27,18 @@ def parse_log_file(log_file):
         sections.append(current_section)
     return sections
 
-def save_to_sqlite(db_name, header, rows):
+def save_to_sqlite(db_name, table_name, header, rows):
     # Spaltennamen aus Header extrahieren
     columns = [col.strip() for col in header.split(";")]
     conn = sqlite3.connect(db_name)
     c = conn.cursor()
     # Tabelle erstellen
     col_defs = ", ".join([f'"{col}" TEXT' for col in columns])
-    c.execute(f"CREATE TABLE IF NOT EXISTS data ({col_defs})")
+    c.execute(f"CREATE TABLE IF NOT EXISTS {table_name} ({col_defs})")
     # Daten einfügen
     for row in rows:
         values = [v.strip() for v in row.split(";")]
-        c.execute(f"INSERT INTO data VALUES ({', '.join(['?' for _ in values])})", values)
+        c.execute(f"INSERT INTO {table_name} VALUES ({', '.join(['?' for _ in values])})", values)
     conn.commit()
     conn.close()
 
@@ -52,11 +51,11 @@ def main():
     sec1_rows_0x2 = [row for row in sections[1]["rows"] if row.startswith("0x2")]
 
     # Speichern
-    save_to_sqlite(DB_0x0, sections[0]["header"], sec0_rows_0x0)
-    save_to_sqlite(DB_0x1, sections[0]["header"], sec0_rows_0x1)
-    save_to_sqlite(DB_0x2_second, sections[1]["header"], sec1_rows_0x2)
+    save_to_sqlite(DB, 'T0x0', sections[0]["header"], sec0_rows_0x0)
+    save_to_sqlite(DB, 'T0x1', sections[0]["header"], sec0_rows_0x1)
+    save_to_sqlite(DB, 'T0x2', sections[1]["header"], sec1_rows_0x2)
     print("Fertig! Datenbanken wurden erstellt:")
-    print(DB_0x0, DB_0x1, DB_0x2_second)
+
 
 if __name__ == "__main__":
     main()
